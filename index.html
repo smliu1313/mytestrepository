@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>✈️ Flight Tracker</h1>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                <button class="tab-btn" data-tab="flights">My Flights</button>
+                <button class="tab-btn" data-tab="add-flight">Add Flight</button>
+                <button class="tab-btn" data-tab="email-import">Email Import</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Flight Summary Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">🛫</div>
+                        <div class="card-content">
+                            <h3>Total Flights</h3>
+                            <p class="stat" id="total-flights">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">⏱️</div>
+                        <div class="card-content">
+                            <h3>Total Flight Hours</h3>
+                            <p class="stat" id="total-flight-hours">0h 0m</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏢</div>
+                        <div class="card-content">
+                            <h3>Estimated Airport Hours</h3>
+                            <p class="stat" id="total-airport-hours">0h 0m</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <div class="card-content">
+                            <h3>Total Travel Time</h3>
+                            <p class="stat" id="total-travel-time">0h 0m</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-details">
+                    <h3>Time Breakdown</h3>
+                    <div class="breakdown-container">
+                        <div class="breakdown-item">
+                            <span class="label">Pre-departure (Domestic):</span>
+                            <span class="value" id="domestic-pre-time">0h 0m</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="label">Pre-departure (International):</span>
+                            <span class="value" id="international-pre-time">0h 0m</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="label">In-Flight Time:</span>
+                            <span class="value" id="inflight-time">0h 0m</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="label">Post-arrival Time:</span>
+                            <span class="value" id="post-arrival-time">0h 0m</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Flights Tab -->
+            <section id="flights" class="tab-content">
+                <h2>My Flights</h2>
+                <div class="flights-controls">
+                    <input type="text" id="search-flights" placeholder="Search flights..." class="search-input">
+                    <select id="sort-flights" class="sort-select">
+                        <option value="date-desc">Date (Newest First)</option>
+                        <option value="date-asc">Date (Oldest First)</option>
+                        <option value="airline">Airline</option>
+                    </select>
+                </div>
+                <div id="flights-list" class="flights-list">
+                    <p class="no-flights">No flights recorded yet. Add your first flight!</p>
+                </div>
+            </section>
+
+            <!-- Add Flight Tab -->
+            <section id="add-flight" class="tab-content">
+                <h2>Add New Flight</h2>
+                <form id="add-flight-form" class="flight-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="airline-code">Airline Code *</label>
+                            <input type="text" id="airline-code" placeholder="e.g., AA, UA, DL" maxlength="3" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-number">Flight Number *</label>
+                            <input type="text" id="flight-number" placeholder="e.g., 1234" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departure-airport">Departure Airport *</label>
+                            <input type="text" id="departure-airport" placeholder="e.g., JFK, LAX" maxlength="4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="arrival-airport">Arrival Airport *</label>
+                            <input type="text" id="arrival-airport" placeholder="e.g., SFO, ORD" maxlength="4" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="flight-date">Flight Date *</label>
+                            <input type="date" id="flight-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="departure-time">Departure Time</label>
+                            <input type="time" id="departure-time">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="arrival-time">Arrival Time</label>
+                            <input type="time" id="arrival-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-type">Flight Type *</label>
+                            <select id="flight-type" required>
+                                <option value="domestic">Domestic</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="flight-duration">Flight Duration (minutes)</label>
+                            <input type="number" id="flight-duration" placeholder="e.g., 180" min="0">
+                            <small>If not provided, duration will be estimated based on airports</small>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Flight</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Email Import Tab -->
+            <section id="email-import" class="tab-content">
+                <h2>Import from Email</h2>
+                <div class="email-import-container">
+                    <div class="email-connect-section">
+                        <h3>Connect Email Account</h3>
+                        <p class="info-text">
+                            Paste your flight confirmation email content below to automatically extract flight details.
+                        </p>
+                        <div class="email-status" id="email-status">
+                            <span class="status-icon">📧</span>
+                            <span class="status-text">Ready to parse email content</span>
+                        </div>
+                    </div>
+                    <div class="email-paste-section">
+                        <label for="email-content">Paste Email Content</label>
+                        <textarea id="email-content" rows="10" placeholder="Paste your flight booking confirmation email here...
+
+Example formats supported:
+- Flight: AA 1234
+- From: JFK To: LAX
+- Date: January 15, 2025
+- Departure: 10:30 AM
+- Arrival: 1:45 PM"></textarea>
+                        <button id="parse-email-btn" class="btn btn-primary">Parse Email</button>
+                    </div>
+                    <div id="parsed-results" class="parsed-results" style="display: none;">
+                        <h3>Extracted Flight Details</h3>
+                        <div class="parsed-flight-details"></div>
+                        <div class="parsed-actions">
+                            <button id="import-flight-btn" class="btn btn-primary">Import Flight</button>
+                            <button id="cancel-import-btn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Flight Tracker. All data stored locally in your browser.</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification container -->
+    <div id="toast-container"></div>
+
+    <!-- Delete confirmation modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete this flight?</p>
+            <div class="modal-actions">
+                <button id="confirm-delete-btn" class="btn btn-danger">Delete</button>
+                <button id="cancel-delete-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/emailParser.js"></script>
+    <script src="js/flightCalculations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
