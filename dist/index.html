@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alexandra Rivers Photography - Professional photographer specializing in landscape, portrait, street, and nature photography.">
+  <title>Alexandra Rivers Photography</title>
+  <style>
+/* =====================================================================
+   PHOTOGRAPHER PORTFOLIO — Main Stylesheet
+   A dark, moody aesthetic for a professional photography portfolio.
+   ===================================================================== */
+
+/* ── CSS Custom Properties ─────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-bg: #0a0a0a;
+  --color-bg-alt: #111111;
+  --color-surface: #1a1a1a;
+  --color-surface-hover: #222222;
+  --color-border: #2a2a2a;
+  --color-accent: #d4a574;
+  --color-accent-hover: #e0b888;
+  --color-text: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-text-muted: #888888;
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-overlay-dark: rgba(0, 0, 0, 0.85);
+  --color-success: #4caf50;
+  --color-error: #ef5350;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', Times, serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+  --font-size-4xl: 4rem;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+  --space-3xl: 8rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 70px;
+  --border-radius: 4px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Container ─────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ── Navigation ────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: var(--space-sm) 0;
+  transition: background-color var(--transition-base), padding var(--transition-base);
+  background: transparent;
+}
+
+.nav.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-text) !important;
+  letter-spacing: 2px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.nav-link {
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-size-sm);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width var(--transition-base);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-text) !important;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 110;
+}
+
+.hamburger-line {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ── Hero Section ──────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(10, 10, 10, 0.3) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 var(--space-lg);
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: 400;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+.hero-tagline {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: var(--space-xl);
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-xl);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent) !important;
+  font-size: var(--font-size-sm);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all var(--transition-base);
+}
+
+.hero-cta:hover {
+  background: var(--color-accent);
+  color: var(--color-bg) !important;
+}
+
+/* ── Section Shared Styles ─────────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-2xl);
+  font-weight: 300;
+}
+
+/* ── Gallery Section ───────────────────────────────────────────────── */
+.gallery-section {
+  padding: var(--space-3xl) 0;
+  background: var(--color-bg);
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: var(--font-family);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-btn.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  transition: transform var(--transition-base);
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+}
+
+.gallery-item.hidden {
+  display: none;
+}
+
+.gallery-image {
+  width: 100%;
+  min-height: 250px;
+  border-radius: var(--border-radius);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-md);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-item-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 400;
+  margin-bottom: var(--space-xs);
+}
+
+.gallery-item-category {
+  font-size: var(--font-size-xs);
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Lightbox ──────────────────────────────────────────────────────── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--color-overlay-dark);
+  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  cursor: pointer;
+  z-index: 1010;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.lightbox-close:hover {
+  color: var(--color-accent);
+}
+
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: var(--font-size-3xl);
+  cursor: pointer;
+  z-index: 1010;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.lightbox-prev {
+  left: var(--space-lg);
+}
+
+.lightbox-next {
+  right: var(--space-lg);
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  color: var(--color-accent);
+}
+
+.lightbox-content {
+  max-width: 80vw;
+  max-height: 80vh;
+  text-align: center;
+}
+
+.lightbox-image {
+  max-width: 70vw;
+  max-height: 65vh;
+  min-width: 400px;
+  min-height: 300px;
+  margin: 0 auto var(--space-md);
+  border-radius: var(--border-radius);
+}
+
+.lightbox-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-xs);
+}
+
+.lightbox-description {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-base);
+}
+
+/* ── About Section ─────────────────────────────────────────────────── */
+.about-section {
+  padding: var(--space-3xl) 0;
+  background: var(--color-bg-alt);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-2xl);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+
+.about-image-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #2a2a2a 100%);
+  border-radius: var(--border-radius);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-image-placeholder::after {
+  content: '\1F4F7';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4rem;
+  opacity: 0.15;
+}
+
+.about-name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  letter-spacing: 2px;
+  margin-bottom: var(--space-md);
+  color: var(--color-accent);
+}
+
+.about-bio {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-base);
+}
+
+.about-skills {
+  margin-top: var(--space-xl);
+}
+
+.about-skills h4,
+.about-equipment h4 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+.skill-bar {
+  margin-bottom: var(--space-sm);
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+}
+
+.skill-name {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.skill-level {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+}
+
+.skill-track {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.about-equipment {
+  margin-top: var(--space-xl);
+}
+
+.equipment-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xs);
+}
+
+.equipment-list li {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.equipment-list li::before {
+  content: '\2022 ';
+  color: var(--color-accent);
+  margin-right: var(--space-xs);
+}
+
+/* ── Contact Section ───────────────────────────────────────────────── */
+.contact-section {
+  padding: var(--space-3xl) 0;
+  background: var(--color-bg);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-2xl);
+  margin-top: var(--space-xl);
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.form-error {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  margin-top: 4px;
+  min-height: 1em;
+}
+
+.form-submit {
+  display: inline-block;
+  padding: 14px 40px;
+  background: var(--color-accent);
+  border: none;
+  color: var(--color-bg);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border-radius: var(--border-radius);
+}
+
+.form-submit:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.form-success {
+  display: none;
+  margin-top: var(--space-md);
+  padding: var(--space-sm);
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid var(--color-success);
+  border-radius: var(--border-radius);
+  color: var(--color-success);
+  text-align: center;
+}
+
+.form-success.show {
+  display: block;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.contact-detail h4 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-xs);
+  color: var(--color-accent);
+}
+
+.contact-detail p {
+  color: var(--color-text-secondary);
+}
+
+.social-links h4 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.social-icons {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.social-link,
+.social-icons a {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-base);
+}
+
+.social-link:hover,
+.social-icons a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent) !important;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+.footer {
+  padding: var(--space-2xl) 0 var(--space-lg);
+  background: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.footer-brand h3 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  letter-spacing: 2px;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-brand p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.footer-links h4,
+.footer-social h4 {
+  font-size: var(--font-size-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.footer-links ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.footer-links a {
+  color: var(--color-text-muted) !important;
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent) !important;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-bottom p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.back-to-top {
+  color: var(--color-text-muted) !important;
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+}
+
+.back-to-top:hover {
+  color: var(--color-accent) !important;
+}
+
+/* ── Responsive Design ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-xl);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-4xl: 2.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-2xl: 1.5rem;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: var(--color-surface);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xl);
+    transition: right var(--transition-base);
+    z-index: 105;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: var(--font-size-lg);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .equipment-list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .lightbox-image {
+    min-width: auto;
+    max-width: 90vw;
+  }
+
+  .lightbox-prev {
+    left: var(--space-xs);
+  }
+
+  .lightbox-next {
+    right: var(--space-xs);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .hero-title {
+    letter-spacing: 3px;
+  }
+
+  .filter-bar {
+    gap: var(--space-xs);
+  }
+
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --font-size-4xl: 1.8rem;
+    --font-size-3xl: 1.5rem;
+  }
+
+  .container {
+    padding: 0 var(--space-sm);
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta {
+    padding: var(--space-sm) var(--space-lg);
+  }
+
+  .contact-grid {
+    gap: var(--space-xl);
+  }
+}
+
+/* ── Animations ────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+.slide-in {
+  animation: slideIn 0.6s ease forwards;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Selection ─────────────────────────────────────────────────────── */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Hero / Header -->
+    <header id="home" class="hero">
+      <nav class="nav" id="main-nav">
+        <div class="nav-container">
+          <a href="#home" class="nav-logo">Alexandra Rivers Photography</a>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation" onclick="toggleMenu()">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1 class="hero-title">Alexandra Rivers Photography</h1>
+        <p class="hero-tagline">Capturing moments that tell your story</p>
+        <a href="#portfolio" class="hero-cta">View My Work</a>
+      </div>
+      <div class="hero-overlay"></div>
+    </header>
+
+    <!-- Portfolio / Gallery -->
+    <section id="portfolio" class="gallery-section">
+      <div class="container">
+        <h2 class="section-title">Portfolio</h2>
+        <p class="section-subtitle">A curated collection of my finest work</p>
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="all" onclick="filterGallery('all')">All</button>
+            <button class="filter-btn" data-category="landscape" onclick="filterGallery('landscape')">Landscape</button>
+            <button class="filter-btn" data-category="portrait" onclick="filterGallery('portrait')">Portrait</button>
+            <button class="filter-btn" data-category="street" onclick="filterGallery('street')">Street</button>
+            <button class="filter-btn" data-category="nature" onclick="filterGallery('nature')">Nature</button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+
+            <div class="gallery-item" data-category="landscape" data-index="0" onclick="openLightbox(0)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%); aspect-ratio: 800/600;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Golden Hour Peaks</h3>
+                <span class="gallery-item-category">landscape</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="street" data-index="1" onclick="openLightbox(1)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); aspect-ratio: 600/800;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Urban Solitude</h3>
+                <span class="gallery-item-category">street</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature" data-index="2" onclick="openLightbox(2)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); aspect-ratio: 800/600;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Morning Dew</h3>
+                <span class="gallery-item-category">nature</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="portrait" data-index="3" onclick="openLightbox(3)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%); aspect-ratio: 600/800;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">The Dreamer</h3>
+                <span class="gallery-item-category">portrait</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="landscape" data-index="4" onclick="openLightbox(4)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%); aspect-ratio: 800/500;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Misty Valley</h3>
+                <span class="gallery-item-category">landscape</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="street" data-index="5" onclick="openLightbox(5)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #f43b47 0%, #453a94 100%); aspect-ratio: 800/600;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Neon Nights</h3>
+                <span class="gallery-item-category">street</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature" data-index="6" onclick="openLightbox(6)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #c471f5 0%, #fa71cd 100%); aspect-ratio: 600/800;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Wild Orchid</h3>
+                <span class="gallery-item-category">nature</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="portrait" data-index="7" onclick="openLightbox(7)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #434343 0%, #000000 100%); aspect-ratio: 600/800;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Essence</h3>
+                <span class="gallery-item-category">portrait</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="landscape" data-index="8" onclick="openLightbox(8)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); aspect-ratio: 800/500;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Desert Sunset</h3>
+                <span class="gallery-item-category">landscape</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="street" data-index="9" onclick="openLightbox(9)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); aspect-ratio: 800/600;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Market Day</h3>
+                <span class="gallery-item-category">street</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature" data-index="10" onclick="openLightbox(10)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); aspect-ratio: 800/600;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Autumn Canopy</h3>
+                <span class="gallery-item-category">nature</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-category="portrait" data-index="11" onclick="openLightbox(11)">
+              <div class="gallery-image" style="background: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%); aspect-ratio: 800/600;"></div>
+              <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Resilience</h3>
+                <span class="gallery-item-category">portrait</span>
+              </div>
+            </div>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-prev" onclick="prevPhoto()">&lsaquo;</button>
+        <button class="lightbox-next" onclick="nextPhoto()">&rsaquo;</button>
+        <div class="lightbox-content">
+          <div id="lightbox-image" class="lightbox-image"></div>
+          <div class="lightbox-info">
+            <h3 id="lightbox-title" class="lightbox-title"></h3>
+            <p id="lightbox-description" class="lightbox-description"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-image">
+            <div class="about-image-placeholder"></div>
+          </div>
+          <div class="about-content">
+            <h3 class="about-name">Alexandra Rivers</h3>
+            <p class="about-bio">
+              With over 15 years behind the lens, I have dedicated my life to capturing the extraordinary
+              in the ordinary. My journey began in the misty valleys of the Pacific Northwest, where I
+              first discovered the transformative power of light and shadow. Today, my work spans landscapes,
+              portraits, street scenes, and the natural world &mdash; each frame a testament to the beauty
+              that surrounds us.
+            </p>
+            <p class="about-bio">
+              I believe every photograph should tell a story, evoke an emotion, and invite the viewer
+              to see the world through a different lens. Whether I'm scaling mountain peaks at dawn
+              or finding poetry in city streets at dusk, my mission remains the same: to create
+              images that resonate deeply and endure.
+            </p>
+            <div class="about-skills">
+              <h4>Specialties</h4>
+
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span class="skill-name">Landscape Photography</span>
+                  <span class="skill-level">95%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span class="skill-name">Portrait Photography</span>
+                  <span class="skill-level">90%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span class="skill-name">Street Photography</span>
+                  <span class="skill-level">85%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span class="skill-name">Photo Editing</span>
+                  <span class="skill-level">92%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span class="skill-name">Lighting & Composition</span>
+                  <span class="skill-level">88%</span>
+                </div>
+                <div class="skill-track">
+                  <div class="skill-fill" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="about-equipment">
+              <h4>Equipment</h4>
+              <ul class="equipment-list">
+                <li>Sony A7R V</li>
+                <li>Canon EOS R5</li>
+                <li>Sony 24-70mm f/2.8 GM II</li>
+                <li>Canon RF 85mm f/1.2L</li>
+                <li>Sony 70-200mm f/2.8 GM II</li>
+                <li>Profoto B10 Plus</li>
+                <li>DJI Mavic 3 Pro</li>
+                <li>Gitzo Systematic Tripod</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have a project in mind? Let's create something beautiful together.</p>
+        <div class="contact-grid">
+          <form class="contact-form" id="contact-form" onsubmit="return handleSubmit(event)">
+            <div class="form-group">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Your full name" required>
+              <span class="form-error" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+              <span class="form-error" id="email-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" name="message" class="form-input form-textarea" placeholder="Tell me about your project..." rows="6" required></textarea>
+              <span class="form-error" id="message-error"></span>
+            </div>
+            <button type="submit" class="form-submit">Send Message</button>
+            <div id="form-success" class="form-success">Thank you! Your message has been sent.</div>
+          </form>
+          <div class="contact-info">
+            <div class="contact-detail">
+              <h4>Based In</h4>
+              <p>Portland, Oregon</p>
+            </div>
+            <div class="contact-detail">
+              <h4>Email</h4>
+              <p>hello@alexandrarivers.com</p>
+            </div>
+            <div class="contact-detail">
+              <h4>Availability</h4>
+              <p>Available for bookings worldwide</p>
+            </div>
+            <div class="social-links">
+              <h4>Follow My Work</h4>
+              <div class="social-icons">
+                <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#128247; Instagram</a>
+                <a href="https://flickr.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Flickr">&#127757; Flickr</a>
+                <a href="https://500px.com" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="500px">&#127919; 500px</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h3>Alexandra Rivers</h3>
+            <p>Capturing the world, one frame at a time.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-social">
+            <h4>Connect</h4>
+            <div class="social-icons">
+              <a href="#" aria-label="Instagram">Instagram</a>
+              <a href="#" aria-label="Flickr">Flickr</a>
+              <a href="#" aria-label="500px">500px</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Alexandra Rivers Photography. All rights reserved.</p>
+          <a href="#home" class="back-to-top" aria-label="Back to top">&uarr; Back to Top</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+
+    // ── Photo Data ──────────────────────────────────────────────
+    var photos = [
+  {
+    "id": 1,
+    "title": "Golden Hour Peaks",
+    "category": "landscape",
+    "description": "Mountain range bathed in warm golden light during sunset",
+    "width": 800,
+    "height": 600,
+    "gradient": "linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #4facfe 100%)"
+  },
+  {
+    "id": 2,
+    "title": "Urban Solitude",
+    "category": "street",
+    "description": "A lone figure walking through rain-soaked city streets at night",
+    "width": 600,
+    "height": 800,
+    "gradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+  },
+  {
+    "id": 3,
+    "title": "Morning Dew",
+    "category": "nature",
+    "description": "Close-up of dewdrops on spider web in early morning light",
+    "width": 800,
+    "height": 600,
+    "gradient": "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"
+  },
+  {
+    "id": 4,
+    "title": "The Dreamer",
+    "category": "portrait",
+    "description": "Contemplative portrait with soft window light and bokeh background",
+    "width": 600,
+    "height": 800,
+    "gradient": "linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)"
+  },
+  {
+    "id": 5,
+    "title": "Misty Valley",
+    "category": "landscape",
+    "description": "Fog rolling through a lush green valley at dawn",
+    "width": 800,
+    "height": 500,
+    "gradient": "linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)"
+  },
+  {
+    "id": 6,
+    "title": "Neon Nights",
+    "category": "street",
+    "description": "Vibrant neon signs reflecting off wet pavement in the city",
+    "width": 800,
+    "height": 600,
+    "gradient": "linear-gradient(135deg, #f43b47 0%, #453a94 100%)"
+  },
+  {
+    "id": 7,
+    "title": "Wild Orchid",
+    "category": "nature",
+    "description": "Rare orchid species found deep in the tropical rainforest",
+    "width": 600,
+    "height": 800,
+    "gradient": "linear-gradient(135deg, #c471f5 0%, #fa71cd 100%)"
+  },
+  {
+    "id": 8,
+    "title": "Essence",
+    "category": "portrait",
+    "description": "Black and white portrait capturing raw emotion and character",
+    "width": 600,
+    "height": 800,
+    "gradient": "linear-gradient(135deg, #434343 0%, #000000 100%)"
+  },
+  {
+    "id": 9,
+    "title": "Desert Sunset",
+    "category": "landscape",
+    "description": "Vast desert landscape with dramatic sky at twilight",
+    "width": 800,
+    "height": 500,
+    "gradient": "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
+  },
+  {
+    "id": 10,
+    "title": "Market Day",
+    "category": "street",
+    "description": "Bustling street market with colorful stalls and characters",
+    "width": 800,
+    "height": 600,
+    "gradient": "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)"
+  },
+  {
+    "id": 11,
+    "title": "Autumn Canopy",
+    "category": "nature",
+    "description": "Looking up through a canopy of golden autumn leaves",
+    "width": 800,
+    "height": 600,
+    "gradient": "linear-gradient(135deg, #f6d365 0%, #fda085 100%)"
+  },
+  {
+    "id": 12,
+    "title": "Resilience",
+    "category": "portrait",
+    "description": "Environmental portrait of an artisan in their workshop",
+    "width": 800,
+    "height": 600,
+    "gradient": "linear-gradient(135deg, #5ee7df 0%, #b490ca 100%)"
+  }
+];
+
+    // ── Navigation ──────────────────────────────────────────────
+    var currentLightboxIndex = -1;
+
+    function toggleMenu() {
+      var hamburger = document.getElementById('hamburger');
+      var navLinks = document.getElementById('nav-links');
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    }
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('.nav-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.getElementById('hamburger').classList.remove('active');
+        document.getElementById('nav-links').classList.remove('open');
+      });
+    });
+
+    // Sticky nav on scroll
+    window.addEventListener('scroll', function() {
+      var nav = document.getElementById('main-nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+
+      // Update active nav link based on scroll position
+      var sections = ['home', 'portfolio', 'about', 'contact'];
+      var scrollPos = window.scrollY + 200;
+      sections.forEach(function(id) {
+        var section = document.getElementById(id);
+        if (section) {
+          var top = section.offsetTop;
+          var height = section.offsetHeight;
+          var links = document.querySelectorAll('.nav-link');
+          if (scrollPos >= top && scrollPos < top + height) {
+            links.forEach(function(link) {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === '#' + id) {
+                link.classList.add('active');
+              }
+            });
+          }
+        }
+      });
+    });
+
+    // ── Gallery Filtering ───────────────────────────────────────
+    function filterGallery(category) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-category') === category) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Filter items
+      document.querySelectorAll('.gallery-item').forEach(function(item) {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.classList.remove('hidden');
+          item.style.display = '';
+        } else {
+          item.classList.add('hidden');
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // ── Lightbox ────────────────────────────────────────────────
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      var photo = photos[index];
+      var lightbox = document.getElementById('lightbox');
+      var lbImage = document.getElementById('lightbox-image');
+      var lbTitle = document.getElementById('lightbox-title');
+      var lbDesc = document.getElementById('lightbox-description');
+
+      lbImage.style.background = photo.gradient;
+      lbImage.style.aspectRatio = photo.width + '/' + photo.height;
+      lbTitle.textContent = photo.title;
+      lbDesc.textContent = photo.description;
+
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+      currentLightboxIndex = -1;
+    }
+
+    function nextPhoto() {
+      if (currentLightboxIndex < photos.length - 1) {
+        openLightbox(currentLightboxIndex + 1);
+      } else {
+        openLightbox(0);
+      }
+    }
+
+    function prevPhoto() {
+      if (currentLightboxIndex > 0) {
+        openLightbox(currentLightboxIndex - 1);
+      } else {
+        openLightbox(photos.length - 1);
+      }
+    }
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    });
+
+    // Close lightbox on backdrop click
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    // ── Contact Form ────────────────────────────────────────────
+    function handleSubmit(event) {
+      event.preventDefault();
+      var valid = true;
+
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      var messageInput = document.getElementById('message');
+      var nameError = document.getElementById('name-error');
+      var emailError = document.getElementById('email-error');
+      var messageError = document.getElementById('message-error');
+
+      // Reset errors
+      nameError.textContent = '';
+      emailError.textContent = '';
+      messageError.textContent = '';
+
+      if (!nameInput.value.trim()) {
+        nameError.textContent = 'Please enter your name';
+        valid = false;
+      }
+
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailInput.value.trim()) {
+        emailError.textContent = 'Please enter your email';
+        valid = false;
+      } else if (!emailRegex.test(emailInput.value)) {
+        emailError.textContent = 'Please enter a valid email address';
+        valid = false;
+      }
+
+      if (!messageInput.value.trim()) {
+        messageError.textContent = 'Please enter a message';
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById('form-success').classList.add('show');
+        document.getElementById('contact-form').reset();
+        setTimeout(function() {
+          document.getElementById('form-success').classList.remove('show');
+        }, 5000);
+      }
+
+      return false;
+    }
+  
+  </script>
+</body>
+</html>

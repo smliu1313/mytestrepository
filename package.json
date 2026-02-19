@@ -1,0 +1,26 @@
+{
+  "name": "photographer-portfolio",
+  "version": "1.0.0",
+  "description": "Professional photographer portfolio website built with TypeScript and React patterns",
+  "main": "dist/index.html",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "photographer",
+    "portfolio",
+    "react",
+    "typescript"
+  ],
+  "author": "Alexandra Rivers",
+  "license": "MIT"
+}
