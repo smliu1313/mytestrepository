@@ -1,219 +1,389 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flight Tracker</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan — UX Designer</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="app-container">
-        <header class="header">
-            <h1>✈️ Flight Tracker</h1>
-            <nav class="nav-tabs">
-                <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
-                <button class="tab-btn" data-tab="flights">My Flights</button>
-                <button class="tab-btn" data-tab="add-flight">Add Flight</button>
-                <button class="tab-btn" data-tab="email-import">Email Import</button>
-            </nav>
-        </header>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-        <main class="main-content">
-            <!-- Dashboard Tab -->
-            <section id="dashboard" class="tab-content active">
-                <h2>Flight Summary Dashboard</h2>
-                <div class="dashboard-cards">
-                    <div class="card">
-                        <div class="card-icon">🛫</div>
-                        <div class="card-content">
-                            <h3>Total Flights</h3>
-                            <p class="stat" id="total-flights">0</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">⏱️</div>
-                        <div class="card-content">
-                            <h3>Total Flight Hours</h3>
-                            <p class="stat" id="total-flight-hours">0h 0m</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🏢</div>
-                        <div class="card-content">
-                            <h3>Estimated Airport Hours</h3>
-                            <p class="stat" id="total-airport-hours">0h 0m</p>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">📊</div>
-                        <div class="card-content">
-                            <h3>Total Travel Time</h3>
-                            <p class="stat" id="total-travel-time">0h 0m</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="dashboard-details">
-                    <h3>Time Breakdown</h3>
-                    <div class="breakdown-container">
-                        <div class="breakdown-item">
-                            <span class="label">Pre-departure (Domestic):</span>
-                            <span class="value" id="domestic-pre-time">0h 0m</span>
-                        </div>
-                        <div class="breakdown-item">
-                            <span class="label">Pre-departure (International):</span>
-                            <span class="value" id="international-pre-time">0h 0m</span>
-                        </div>
-                        <div class="breakdown-item">
-                            <span class="label">In-Flight Time:</span>
-                            <span class="value" id="inflight-time">0h 0m</span>
-                        </div>
-                        <div class="breakdown-item">
-                            <span class="label">Post-arrival Time:</span>
-                            <span class="value" id="post-arrival-time">0h 0m</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="#hero" class="logo">Alex Morgan</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <!-- My Flights Tab -->
-            <section id="flights" class="tab-content">
-                <h2>My Flights</h2>
-                <div class="flights-controls">
-                    <input type="text" id="search-flights" placeholder="Search flights..." class="search-input">
-                    <select id="sort-flights" class="sort-select">
-                        <option value="date-desc">Date (Newest First)</option>
-                        <option value="date-asc">Date (Oldest First)</option>
-                        <option value="airline">Airline</option>
-                    </select>
-                </div>
-                <div id="flights-list" class="flights-list">
-                    <p class="no-flights">No flights recorded yet. Add your first flight!</p>
-                </div>
-            </section>
+  <main id="main">
 
-            <!-- Add Flight Tab -->
-            <section id="add-flight" class="tab-content">
-                <h2>Add New Flight</h2>
-                <form id="add-flight-form" class="flight-form">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="airline-code">Airline Code *</label>
-                            <input type="text" id="airline-code" placeholder="e.g., AA, UA, DL" maxlength="3" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="flight-number">Flight Number *</label>
-                            <input type="text" id="flight-number" placeholder="e.g., 1234" required>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="departure-airport">Departure Airport *</label>
-                            <input type="text" id="departure-airport" placeholder="e.g., JFK, LAX" maxlength="4" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="arrival-airport">Arrival Airport *</label>
-                            <input type="text" id="arrival-airport" placeholder="e.g., SFO, ORD" maxlength="4" required>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="flight-date">Flight Date *</label>
-                            <input type="date" id="flight-date" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="departure-time">Departure Time</label>
-                            <input type="time" id="departure-time">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="arrival-time">Arrival Time</label>
-                            <input type="time" id="arrival-time">
-                        </div>
-                        <div class="form-group">
-                            <label for="flight-type">Flight Type *</label>
-                            <select id="flight-type" required>
-                                <option value="domestic">Domestic</option>
-                                <option value="international">International</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group full-width">
-                            <label for="flight-duration">Flight Duration (minutes)</label>
-                            <input type="number" id="flight-duration" placeholder="e.g., 180" min="0">
-                            <small>If not provided, duration will be estimated based on airports</small>
-                        </div>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Add Flight</button>
-                        <button type="reset" class="btn btn-secondary">Clear Form</button>
-                    </div>
-                </form>
-            </section>
-
-            <!-- Email Import Tab -->
-            <section id="email-import" class="tab-content">
-                <h2>Import from Email</h2>
-                <div class="email-import-container">
-                    <div class="email-connect-section">
-                        <h3>Connect Email Account</h3>
-                        <p class="info-text">
-                            Paste your flight confirmation email content below to automatically extract flight details.
-                        </p>
-                        <div class="email-status" id="email-status">
-                            <span class="status-icon">📧</span>
-                            <span class="status-text">Ready to parse email content</span>
-                        </div>
-                    </div>
-                    <div class="email-paste-section">
-                        <label for="email-content">Paste Email Content</label>
-                        <textarea id="email-content" rows="10" placeholder="Paste your flight booking confirmation email here...
-
-Example formats supported:
-- Flight: AA 1234
-- From: JFK To: LAX
-- Date: January 15, 2025
-- Departure: 10:30 AM
-- Arrival: 1:45 PM"></textarea>
-                        <button id="parse-email-btn" class="btn btn-primary">Parse Email</button>
-                    </div>
-                    <div id="parsed-results" class="parsed-results" style="display: none;">
-                        <h3>Extracted Flight Details</h3>
-                        <div class="parsed-flight-details"></div>
-                        <div class="parsed-actions">
-                            <button id="import-flight-btn" class="btn btn-primary">Import Flight</button>
-                            <button id="cancel-import-btn" class="btn btn-secondary">Cancel</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="footer">
-            <p>&copy; 2025 Flight Tracker. All data stored locally in your browser.</p>
-        </footer>
-    </div>
-
-    <!-- Toast notification container -->
-    <div id="toast-container"></div>
-
-    <!-- Delete confirmation modal -->
-    <div id="delete-modal" class="modal">
-        <div class="modal-content">
-            <h3>Confirm Delete</h3>
-            <p>Are you sure you want to delete this flight?</p>
-            <div class="modal-actions">
-                <button id="confirm-delete-btn" class="btn btn-danger">Delete</button>
-                <button id="cancel-delete-btn" class="btn btn-secondary">Cancel</button>
-            </div>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <h1>Alex Morgan</h1>
+        <p class="hero-subtitle">UX Designer</p>
+        <div id="typing-text" class="hero-tagline"></div>
+        <div class="hero-ctas">
+          <a href="#portfolio" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <script src="js/data.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/emailParser.js"></script>
-    <script src="js/flightCalculations.js"></script>
-    <script src="js/app.js"></script>
+    <!-- About Section -->
+    <section id="about" class="fade-in">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="about-content">
+          <div class="avatar" aria-label="Alex Morgan initials">AM</div>
+          <p class="bio">I'm a UX designer with 8+ years of experience creating intuitive, user-centered digital products. I specialize in transforming complex problems into elegant, accessible solutions. My process combines user research, strategic thinking, and iterative design to deliver experiences that delight users and drive business results.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="8" r="4"/>
+              <path d="M6 20v-1a4 4 0 0 1 4-4h2"/>
+              <circle cx="18" cy="17" r="3"/>
+              <path d="M22 21l-2-2"/>
+            </svg>
+            <span>User Research</span>
+          </div>
+          <div class="skill-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="4" r="2"/>
+              <circle cx="6" cy="12" r="2"/>
+              <circle cx="18" cy="12" r="2"/>
+              <circle cx="6" cy="20" r="2"/>
+              <circle cx="18" cy="20" r="2"/>
+              <line x1="12" y1="6" x2="6" y2="10"/>
+              <line x1="12" y1="6" x2="18" y2="10"/>
+              <line x1="6" y1="14" x2="6" y2="18"/>
+              <line x1="18" y1="14" x2="18" y2="18"/>
+            </svg>
+            <span>Information Architecture</span>
+          </div>
+          <div class="skill-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span>Wireframing &amp; Prototyping</span>
+          </div>
+          <div class="skill-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2"/>
+              <line x1="8" y1="8" x2="16" y2="8"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+              <line x1="8" y1="16" x2="12" y2="16"/>
+              <path d="M7 8l1.5 1.5L11 7" fill="none"/>
+            </svg>
+            <span>Usability Testing</span>
+          </div>
+          <div class="skill-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2"/>
+              <rect x="13" y="3" width="8" height="8" rx="2"/>
+              <rect x="3" y="13" width="8" height="8" rx="2"/>
+              <rect x="13" y="13" width="8" height="8" rx="2"/>
+              <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+              <circle cx="17" cy="7" r="1.5" fill="currentColor"/>
+              <circle cx="7" cy="17" r="1.5" fill="currentColor"/>
+              <circle cx="17" cy="17" r="1.5" fill="currentColor"/>
+            </svg>
+            <span>Design Systems</span>
+          </div>
+          <div class="skill-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/>
+              <path d="M13.58 13.58L21 21"/>
+            </svg>
+            <span>Interaction Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="fade-in">
+      <div class="container">
+        <h2>Selected Work</h2>
+        <div class="projects-grid">
+
+          <article class="project-card fade-in">
+            <div class="project-image project-gradient-1"></div>
+            <div class="project-content">
+              <h3>Nova Banking Redesign</h3>
+              <p>Reimagined the mobile banking experience for 2M+ users, reducing task completion time by 40% through streamlined navigation and intuitive transaction flows.</p>
+              <div class="project-tags">
+                <span>Mobile App</span>
+                <span>Fintech</span>
+                <span>Redesign</span>
+              </div>
+              <a href="#" class="project-link">View Case Study</a>
+            </div>
+          </article>
+
+          <article class="project-card fade-in">
+            <div class="project-image project-gradient-2"></div>
+            <div class="project-content">
+              <h3>Wellspring Health Platform</h3>
+              <p>Designed an end-to-end wellness platform connecting patients with providers, featuring personalized health dashboards and telehealth integration.</p>
+              <div class="project-tags">
+                <span>Healthcare</span>
+                <span>Web App</span>
+                <span>User Research</span>
+              </div>
+              <a href="#" class="project-link">View Case Study</a>
+            </div>
+          </article>
+
+          <article class="project-card fade-in">
+            <div class="project-image project-gradient-3"></div>
+            <div class="project-content">
+              <h3>SwiftCart Checkout Flow</h3>
+              <p>Optimized the e-commerce checkout experience, reducing cart abandonment by 28% through progressive disclosure and trust-building design patterns.</p>
+              <div class="project-tags">
+                <span>E-Commerce</span>
+                <span>Conversion</span>
+                <span>A/B Testing</span>
+              </div>
+              <a href="#" class="project-link">View Case Study</a>
+            </div>
+          </article>
+
+          <article class="project-card fade-in">
+            <div class="project-image project-gradient-4"></div>
+            <div class="project-content">
+              <h3>Horizon SaaS Dashboard</h3>
+              <p>Created a data-rich analytics dashboard for enterprise users, balancing information density with clarity through modular widget-based layouts.</p>
+              <div class="project-tags">
+                <span>SaaS</span>
+                <span>Dashboard</span>
+                <span>Design System</span>
+              </div>
+              <a href="#" class="project-link">View Case Study</a>
+            </div>
+          </article>
+
+          <article class="project-card fade-in">
+            <div class="project-image project-gradient-5"></div>
+            <div class="project-content">
+              <h3>Wanderlust Travel App</h3>
+              <p>Designed a travel planning experience that simplifies itinerary creation with smart suggestions, collaborative features, and offline access.</p>
+              <div class="project-tags">
+                <span>Travel</span>
+                <span>Mobile App</span>
+                <span>Prototyping</span>
+              </div>
+              <a href="#" class="project-link">View Case Study</a>
+            </div>
+          </article>
+
+          <article class="project-card fade-in">
+            <div class="project-image project-gradient-6"></div>
+            <div class="project-content">
+              <h3>Bistro Delivery Service</h3>
+              <p>Redesigned the food ordering experience with focus on menu discovery, dietary filtering, and real-time order tracking for a local restaurant chain.</p>
+              <div class="project-tags">
+                <span>Food &amp; Beverage</span>
+                <span>Mobile</span>
+                <span>UX Research</span>
+              </div>
+              <a href="#" class="project-link">View Case Study</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="fade-in">
+      <div class="container">
+        <h2>What I Offer</h2>
+        <div class="services-grid">
+
+          <div class="service-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <path d="M11 8v6"/>
+              <path d="M8 11h6"/>
+            </svg>
+            <h3>UX Research &amp; Strategy</h3>
+            <p>Deep-dive user research including interviews, surveys, and competitive analysis to inform design decisions with real data.</p>
+          </div>
+
+          <div class="service-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="18" rx="2"/>
+              <line x1="2" y1="9" x2="22" y2="9"/>
+              <line x1="10" y1="9" x2="10" y2="21"/>
+            </svg>
+            <h3>Wireframing &amp; Prototyping</h3>
+            <p>From low-fidelity sketches to interactive prototypes, I bring ideas to life at every stage of the design process.</p>
+          </div>
+
+          <div class="service-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <h3>Usability Testing</h3>
+            <p>Structured testing sessions with real users to validate designs and uncover opportunities for improvement.</p>
+          </div>
+
+          <div class="service-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <h3>UI Design</h3>
+            <p>Pixel-perfect visual design that brings brand personality to life while maintaining usability and consistency.</p>
+          </div>
+
+          <div class="service-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+            </svg>
+            <h3>Design Systems</h3>
+            <p>Scalable component libraries and design tokens that ensure consistency across products and speed up development.</p>
+          </div>
+
+          <div class="service-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/>
+            </svg>
+            <h3>Interaction Design</h3>
+            <p>Thoughtful micro-interactions and motion design that guide users and create memorable experiences.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="fade-in">
+      <div class="container">
+        <h2>What Clients Say</h2>
+        <div class="testimonials-grid">
+
+          <div class="testimonial-card">
+            <blockquote>
+              <p>&ldquo;Alex transformed our entire product experience. Their research-driven approach uncovered insights we had completely missed, and the resulting design increased our user satisfaction scores by 35%.&rdquo;</p>
+            </blockquote>
+            <div class="testimonial-author">
+              <strong>Sarah Chen</strong>
+              <span>VP of Product at TechFlow</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <blockquote>
+              <p>&ldquo;Working with Alex was a game-changer for our startup. They didn't just design screens — they helped us understand our users and build something people genuinely love.&rdquo;</p>
+            </blockquote>
+            <div class="testimonial-author">
+              <strong>Marcus Rivera</strong>
+              <span>CEO of Wellspring</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <blockquote>
+              <p>&ldquo;The design system Alex created has been invaluable. It cut our development time in half and brought a level of consistency to our product that we'd been struggling to achieve.&rdquo;</p>
+            </blockquote>
+            <div class="testimonial-author">
+              <strong>Priya Sharma</strong>
+              <span>Engineering Lead at Horizon</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="fade-in">
+      <div class="container">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? I'd love to hear about it.</p>
+        <form class="contact-form" aria-label="Contact form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div class="form-status"></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Alex Morgan. Crafted with care.</p>
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Dribbble">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72"/>
+            <path d="M19.13 5.09C15.22 9.14 10.93 10.44 2.04 10.99"/>
+            <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Behance">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12h8c2.2 0 4-1.8 4-4s-1.8-4-4-4H1v16h9c2.2 0 4-1.8 4-4s-1.8-4-4-4"/>
+            <path d="M15 7h6"/>
+            <path d="M22 12h-6c-2.2 0-4 1.8-4 4s1.8 4 4 4h6"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Email">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 7l-10 7L2 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
