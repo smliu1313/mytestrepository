@@ -161,8 +161,13 @@ h3 {
   color: var(--color-primary);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   width: 100%;
+}
+
+.nav-links a.active {
+  color: var(--color-primary);
 }
 
 /* --- Hamburger --- */
@@ -604,6 +609,13 @@ section h2::after {
 .form-group input.error,
 .form-group textarea.error {
   border-color: #DC2626;
+}
+
+.error-message {
+  display: block;
+  color: #DC2626;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
 }
 
 .form-group textarea {
