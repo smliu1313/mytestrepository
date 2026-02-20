@@ -1,0 +1,19 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Create the complete CSS stylesheet for the portfolio site.",
+  "status": "in_progress",
+  "steps": [
+    "Rewrite css/styles.css with full modern design: custom properties, system fonts, responsive layout, animations, card styles, hamburger menu styles"
+  ],
+  "acceptance_criteria": [
+    "css/styles.css contains complete styles for all sections",
+    "Responsive breakpoints at 768px and 1024px",
+    "No external URLs in css/styles.css"
+  ],
+  "verification": [
+    "grep 'https\\|http' css/styles.css || echo 'clean'",
+    "grep '@media' css/styles.css"
+  ],
+  "findings": ""
+}
