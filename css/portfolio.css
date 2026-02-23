@@ -84,13 +84,22 @@ img {
   box-shadow: var(--shadow);
 }
 
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
 .nav-logo {
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--text-light);
 }
 
-.nav-logo .first-name {
+.nav-logo .logo-accent {
   color: var(--accent);
 }
 
@@ -284,12 +293,26 @@ img {
   padding: 0 20px;
 }
 
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
 .section-title {
   font-size: 2rem;
   font-weight: 700;
   color: var(--text-dark);
   text-align: center;
   margin-bottom: 48px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-dark-secondary);
+  font-size: 1.1rem;
+  margin-top: -30px;
+  margin-bottom: 40px;
 }
 
 .about-content {
@@ -300,6 +323,10 @@ img {
 }
 
 .about-avatar {
+  flex-shrink: 0;
+}
+
+.avatar-circle {
   width: 150px;
   height: 150px;
   border-radius: 50%;
@@ -307,10 +334,12 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.avatar-initials {
   color: #ffffff;
   font-size: 3rem;
   font-weight: 700;
-  flex-shrink: 0;
 }
 
 .about-text {
@@ -318,6 +347,14 @@ img {
   max-width: 700px;
   color: var(--text-dark-secondary);
   font-size: 1.05rem;
+}
+
+.about-text p {
+  margin-bottom: 12px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
 }
 
 .about-stats {
@@ -511,7 +548,7 @@ img {
   padding: 100px 0;
 }
 
-.contact-wrapper {
+.contact-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
@@ -542,13 +579,25 @@ img {
   gap: 12px;
 }
 
-.contact-item .icon {
-  font-size: 1.4rem;
+.contact-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
 }
 
 .contact-item span {
   color: var(--text-dark-secondary);
   font-size: 0.95rem;
+}
+
+.contact-item h4 {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.contact-item p {
+  font-size: 0.9rem;
+  color: var(--text-dark-secondary);
 }
 
 /* Contact form */
@@ -614,6 +663,27 @@ img {
   display: block;
 }
 
+.form-group.error input,
+.form-group.error textarea {
+  border-color: #ef4444;
+}
+
+.error-message {
+  font-size: 0.8rem;
+  color: #ef4444;
+  margin-top: 4px;
+  display: block;
+  min-height: 1.2em;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+
 /* ============================================
    9. Footer
    ============================================ */
@@ -630,19 +700,19 @@ img {
   margin-bottom: 16px;
 }
 
-.social-links {
+.footer-social {
   display: flex;
   justify-content: center;
   gap: 20px;
 }
 
-.social-links a {
+.footer-social a {
   color: var(--text-lighter);
   font-size: 1.2rem;
   transition: color 0.3s ease;
 }
 
-.social-links a:hover {
+.footer-social a:hover {
   color: var(--accent);
 }
 
@@ -785,7 +855,7 @@ img {
   }
 
   /* Contact */
-  .contact-wrapper {
+  .contact-content {
     grid-template-columns: 1fr;
     gap: 40px;
   }
