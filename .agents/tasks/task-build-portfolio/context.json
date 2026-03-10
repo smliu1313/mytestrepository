@@ -1,0 +1,21 @@
+{
+  "project_type": "Static HTML/CSS/JS website (currently a flight tracker app)",
+  "language": "HTML, CSS, JavaScript",
+  "build_system": "None - static files served directly",
+  "test_framework": "Manual HTML test file (test_flight_tracker.html) - no automated test runner",
+  "build_command": "N/A - static site, no build step",
+  "test_command": "node -e \"const fs=require('fs');const html=fs.readFileSync('portfolio/index.html','utf8');if(!html.includes('<!DOCTYPE html'))throw new Error('Invalid HTML');console.log('HTML valid')\"",
+  "verification_instructions": "1. Validate that portfolio/index.html exists and is valid HTML. 2. Validate that portfolio/css/styles.css exists. 3. Validate that portfolio/js/main.js exists. 4. Check that no external CDN links are used (all assets self-contained). 5. Open portfolio/index.html in a browser to visually verify.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "No setup needed - static HTML/CSS/JS files",
+  "environment_constraints": "INTEGRATIONS_ONLY network mode - no external CDN links, no package installs, no external font/icon downloads. All CSS, JS, fonts, and icons must be self-contained inline or local files. No Google Fonts, Font Awesome CDN, Bootstrap CDN, etc.",
+  "contribution_requirements": "No CONTRIBUTING.md found. Keep the portfolio in a portfolio/ subdirectory to avoid conflicts with existing flight tracker files.",
+  "key_patterns": "Existing project uses: vanilla JS with no frameworks, CSS custom properties (variables), BEM-ish class naming, responsive design with media queries, system font stack (-apple-system, BlinkMacSystemFont, etc.)",
+  "relevant_files": [
+    "portfolio/index.html (to create)",
+    "portfolio/css/styles.css (to create)",
+    "portfolio/js/main.js (to create)",
+    "css/styles.css (reference for design patterns)"
+  ],
+  "directory_structure": "Root contains flight tracker app (index.html, css/, js/). Portfolio will be built in portfolio/ subdirectory with its own index.html, css/, and js/ directories."
+}
